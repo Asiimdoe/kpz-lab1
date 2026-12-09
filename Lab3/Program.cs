@@ -14,7 +14,7 @@ WriteLine();
 WriteLine(test2.Countt("33"));
 WriteLine();
 WriteLine(test3.Countt(3.3));
-WriteLine();
+WriteLine("---");
 foreach (var item in test2)
 {
     WriteLine(item);
@@ -32,3 +32,10 @@ foreach (var item in test)
 {
     WriteLine(item);
 }
+
+WriteLine();
+
+ExtendedDictionary<int, string, double> dictionary =  new ExtendedDictionary<int, string, double>();
+dictionary.Add(1, "aa", 3.2);
+WriteLine(dictionary.ContainsKey(1));
+WriteLine(dictionary.ContainsValue("aa",3.2));
