@@ -76,55 +76,53 @@ namespace ClassLibrary1
             get { return elements.Count; }
         }
 
+        private int FindIndex(T key)
+        {
+            for (int i = 0; i < elements.Count; i++)
+            {
+                if (EqualityComparer<T>.Default.Equals(elements[i].Key, key))
+                    return i;
+            }
+            return -1;
+        }
+
         public void Add(T key, U value1, V value2)
         {
-            if (ContainsKey(key) == false)
+            if (!ContainsKey(key))
                 elements.Add(new ExtendedDictionaryElement<T, U, V>(key, value1, value2));
         }
 
         public void Remove(T key)
         {
-            for (int i = 0; i < elements.Count; i++)
-            {
-                if (elements[i].Key.Equals(key))
-                {
-                    elements.RemoveAt(i);
-                    return;
-                }
-            }
+            int idx = FindIndex(key);
+            if (idx >= 0)
+                elements.RemoveAt(idx);
         }
 
         public bool ContainsKey(T key)
         {
-            for (int i = 0; i < elements.Count; i++)
-            {
-                if (elements[i].Key.Equals(key))
-                    return true;
-            }
-
-            return false;
+            return FindIndex(key) >= 0;
         }
 
         public bool ContainsValue(U value1, V value2)
         {
             for (int i = 0; i < elements.Count; i++)
             {
-                if (elements[i].Value1.Equals(value1) && elements[i].Value2.Equals(value2))
+                if (EqualityComparer<U>.Default.Equals(elements[i].Value1, value1) &&
+                    EqualityComparer<V>.Default.Equals(elements[i].Value2, value2))
                     return true;
             }
 
             return false;
         }
 
-        public ExtendedDictionaryElement<T, U, V> this[T key]
+        public ExtendedDictionaryElement<T, U, V>? this[T key]
         {
             get
             {
-                for (int i = 0; i < elements.Count; i++)
-                {
-                    if (elements[i].Key.Equals(key))
-                        return elements[i];
-                }
+                int idx = FindIndex(key);
+                if (idx >= 0)
+                    return elements[idx];
 
                 return null;
             }
