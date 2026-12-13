@@ -1,13 +1,12 @@
-﻿using System.Collections;
-using System.Runtime.CompilerServices;
-using static System.Runtime.InteropServices.JavaScript.JSType;
-
-namespace ClassLibrary1
+﻿namespace ClassLibrary1
 {
     public static class StringExtension
     {
         public static int WordCount(this string str, char c)
         {
+            if (str == null)
+                return 0;
+
             int counter = 0;
             for (int i = 0; i < str.Length; i++)
             {
@@ -18,40 +17,44 @@ namespace ClassLibrary1
         }
         public static string Invert(this string str)
         {
-            char[] list_str = str.ToCharArray();
-            string new_str = "";
-            for (int i = str.Count() - 1; i >= 0; i--)
-                new_str += list_str[i];
-            return new_str;
+            if (string.IsNullOrEmpty(str))
+                return "";
+
+            char[] arr = str.ToCharArray();
+            Array.Reverse(arr);
+            return new string(arr);
         }
     }
     public static class ArrayExtension
     {
-        public static int Countt<T>(this T[] list, object value) {
-            int amount = 0;
-            for (int i=0; i < list.Length; i++){
-                if (list[i].Equals(value))
-                    amount++;
-                
-                //if (list.GetValue(i) == value) // Цікаво чому воно не працює, як бачу з тестів, не працює з непосилальними типами
-                //{
-                //    amount++;
-                //}
-            }
-            
-            return amount;
-        }
-        public static void Unique<T>(this T[] list, out T[]list2)
+        public static int Countt<T>(this T[] list, T value)
         {
-            T[] unique = new T[list.Length];
-            int index=0;
+            if (list == null)
+                return 0;
+
+            int amount = 0;
             for (int i = 0; i < list.Length; i++)
             {
-                //System.Console.WriteLine(list.GetValue(i), unique[i]);
-                if (unique.Contains(list[i])==false)
-                    unique[index++]= list[i];
+                if (EqualityComparer<T>.Default.Equals(list[i], value))
+                    amount++;
             }
-            list2=unique;
+            return amount;
+        }
+        public static void Unique<T>(this T[] list, out T[] list2)
+        {
+            if (list == null)
+            {
+                list2 = new T[0];
+                return;
+            }
+
+            List<T> unique = new List<T>();
+            for (int i = 0; i < list.Length; i++)
+            {
+                if (!unique.Contains(list[i]))
+                    unique.Add(list[i]);
+            }
+            list2 = unique.ToArray();
         }
     }
     public class ExtendedDictionaryElement<T, U, V>
